@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX MOTORS | Luxury Performance Dealership & Auto Shop</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#090D16',
+                        slateDark: '#111827',
+                        crimson: {
+                            500: '#EF4444',
+                            600: '#DC2626',
+                            700: '#B91C1C',
+                        },
+                        cobalt: {
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-crimson-600 selection:text-white">
+
+    <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-white/10 text-white transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson-600 to-cobalt-600 flex items-center justify-center shadow-lg shadow-crimson-600/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xl font-black tracking-wider uppercase block leading-none">APEX <span class="text-crimson-500">MOTORS</span></span>
+                        <span class="text-[10px] tracking-[0.25em] text-slate-400 uppercase font-medium">Performance & Luxury</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#inventory" class="hover:text-white transition-colors">Inventory</a>
+                    <a href="#calculator" class="hover:text-white transition-colors">Loan Calculator</a>
+                    <a href="#trade-in" class="hover:text-white transition-colors">Trade-In Valuation</a>
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Compare Button -->
+                    <button id="nav-compare-btn" onclick="openCompareModal()" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-medium transition-all" title="Compare Selected Vehicles">
+                        <svg class="w-4 h-4 text-cobalt-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        <span class="hidden sm:inline">Compare</span>
+                        <span id="compare-count-badge" class="px-1.5 py-0.5 text-xs font-bold rounded-full bg-cobalt-600 text-white">0</span>
+                    </button>
+
+                    <!-- Saved Cars Drawer Trigger -->
+                    <button id="nav-saved-btn" onclick="toggleSavedDrawer(true)" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs sm:text-sm font-medium transition-all" title="Saved Cars">
+                        <svg class="w-4 h-4 text-crimson-500" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Saved</span>
+                        <span id="saved-count-badge" class="px-1.5 py-0.5 text-xs font-bold rounded-full bg-crimson-600 text-white">0</span>
+                    </button>
+
+                    <!-- Primary CTA: Book Test Drive -->
+                    <button onclick="openBookingModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-700 hover:from-crimson-500 hover:to-crimson-600 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-crimson-600/30 transition-all active:scale-95">
+                        Book Test Drive
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300" aria-label="Toggle Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slateDark border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+            <a href="#inventory" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10 font-medium">Inventory</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10 font-medium">Loan Calculator</a>
+            <a href="#trade-in" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10 font-medium">Trade-In Valuation</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-white/10 font-medium">Services</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION WITH QUICK SEARCH BAR ==================== -->
+    <section class="relative bg-obsidian text-white overflow-hidden">
+        <!-- High-Resolution Automotive Hero Backdrop -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=2000&q=80"
+                 alt="Luxury Performance Sports Car"
+                 onerror="this.style.display='none'"
+                 class="w-full h-full object-cover object-center opacity-45 scale-105">
+            <!-- Rich Gradient Overlays -->
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold tracking-wide uppercase text-crimson-400 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-crimson-500 animate-pulse"></span>
+                    2024 – 2025 Collector & Performance Collection
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] mb-6">
+                    Engineered for Thrill. <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-cobalt-400">Curated for Perfection.</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-10 max-w-2xl">
+                    Explore our hand-selected showroom of exotic sports cars, flagship electric grand tourers, and certified luxury SUVs—backed by transparent pricing and concierge delivery.
+                </p>
+            </div>
+
+            <!-- Embedded Quick Filter Bar (Glassmorphism) -->
+            <div class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-4 sm:p-6 shadow-2xl max-w-5xl">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                    <!-- Body Type -->
+                    <div>
+                        <label for="hero-body-type" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Body Type</label>
+                        <select id="hero-body-type" class="w-full rounded-xl bg-slateDark/90 border border-white/15 text-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                            <option value="All">All Body Types</option>
+                            <option value="SUV">SUV</option>
+                            <option value="Sedan">Sedan</option>
+                            <option value="Coupe">Coupe</option>
+                            <option value="Electric">Electric</option>
+                            <option value="Truck">Truck</option>
+                        </select>
+                    </div>
+
+                    <!-- Condition -->
+                    <div>
+                        <label for="hero-condition" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Condition</label>
+                        <select id="hero-condition" class="w-full rounded-xl bg-slateDark/90 border border-white/15 text-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                            <option value="All">All Conditions</option>
+                            <option value="New">New</option>
+                            <option value="Certified Pre-Owned">Certified Pre-Owned</option>
+                        </select>
+                    </div>
+
+                    <!-- Max Price -->
+                    <div>
+                        <label for="hero-max-price" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Max Price</label>
+                        <select id="hero-max-price" class="w-full rounded-xl bg-slateDark/90 border border-white/15 text-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                            <option value="200000">Any Price (Up to $200k)</option>
+                            <option value="80000">Under $80,000</option>
+                            <option value="100000">Under $100,000</option>
+                            <option value="130000">Under $130,000</option>
+                            <option value="160000">Under $160,000</option>
+                        </select>
+                    </div>
+
+                    <!-- Search CTA -->
+                    <div>
+                        <button onclick="applyHeroSearch()" class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-cobalt-600 to-cobalt-700 hover:from-cobalt-500 hover:to-cobalt-600 text-white font-bold text-sm shadow-lg shadow-cobalt-600/30 flex items-center justify-center gap-2 transition-all active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                            Search Vehicles
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Badges Row -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 max-w-5xl">
+                <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                    <div class="w-9 h-9 rounded-lg bg-crimson-500/20 text-crimson-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-200">150-Point Certified Inspection</span>
+                </div>
+
+                <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                    <div class="w-9 h-9 rounded-lg bg-cobalt-500/20 text-cobalt-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-200">7-Day Return Guarantee</span>
+                </div>
+
+                <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-200">Instant Pre-Approval</span>
+                </div>
+
+                <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl px-4 py-3">
+                    <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+                        </svg>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-slate-200">Nationwide Delivery</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE VEHICLE INVENTORY CATALOG ==================== -->
+    <section id="inventory" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Curated Showroom</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">Featured Inventory</h2>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="inventory-count-text" class="text-sm font-medium text-slate-600">Showing 9 of 9 vehicles</span>
+                <div class="h-4 w-[1px] bg-slate-300"></div>
+                <select id="sort-select" onchange="filterAndRenderInventory()" class="rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-sm font-semibold text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+                    <option value="featured">Sort: Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="year-desc">Year: Newest</option>
+                    <option value="mileage-asc">Lowest Mileage</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Top Filter Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 mb-8 space-y-5">
+            <!-- Body Type Pills -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div id="body-type-pills" class="flex flex-wrap items-center gap-2">
+                    <button data-body="All" onclick="setBodyTypeFilter('All')" class="body-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-white transition-all">All Vehicles</button>
+                    <button data-body="SUV" onclick="setBodyTypeFilter('SUV')" class="body-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">SUV</button>
+                    <button data-body="Sedan" onclick="setBodyTypeFilter('Sedan')" class="body-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Sedan</button>
+                    <button data-body="Coupe" onclick="setBodyTypeFilter('Coupe')" class="body-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Coupe</button>
+                    <button data-body="Electric" onclick="setBodyTypeFilter('Electric')" class="body-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Electric</button>
+                    <button data-body="Truck" onclick="setBodyTypeFilter('Truck')" class="body-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">Truck</button>
+                </div>
+
+                <button onclick="resetFilters()" class="text-xs font-bold text-crimson-600 hover:text-crimson-700 flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-crimson-50 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    Reset Filters
+                </button>
+            </div>
+
+            <!-- Detailed Controls Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+                <!-- Keyword Search -->
+                <div class="relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text" id="filter-keyword" oninput="filterAndRenderInventory()" placeholder="Search make, model, trim..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600 focus:bg-white transition-all">
+                </div>
+
+                <!-- Condition Filter -->
+                <div>
+                    <select id="filter-condition" onchange="filterAndRenderInventory()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+                        <option value="All">Condition: All</option>
+                        <option value="New">Condition: New</option>
+                        <option value="Certified Pre-Owned">Condition: Certified Pre-Owned</option>
+                    </select>
+                </div>
+
+                <!-- Fuel Type Filter -->
+                <div>
+                    <select id="filter-fuel" onchange="filterAndRenderInventory()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+                        <option value="All">Fuel Type: All</option>
+                        <option value="Gasoline">Fuel: Gasoline</option>
+                        <option value="Electric">Fuel: Electric (EV)</option>
+                        <option value="Hybrid">Fuel: Hybrid</option>
+                    </select>
+                </div>
+
+                <!-- Max Price Slider -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2">
+                    <div class="flex justify-between items-center text-xs font-semibold mb-1">
+                        <span class="text-slate-500">Max Price</span>
+                        <span id="filter-price-readout" class="text-cobalt-700 font-bold">$200,000</span>
+                    </div>
+                    <input type="range" id="filter-max-price" min="50000" max="200000" step="5000" value="200000" oninput="updatePriceSliderReadout()" class="w-full accent-cobalt-600 cursor-pointer h-1.5 bg-slate-200 rounded-lg">
+                </div>
+            </div>
+        </div>
+
+        <!-- Vehicle Cards Grid -->
+        <div id="inventory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="inventory-empty" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">No vehicles match your filters</h3>
+            <p class="text-slate-500 text-sm mb-6">Try expanding your budget range or resetting active search criteria.</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-cobalt-600 text-white font-semibold text-sm hover:bg-cobalt-700 transition-colors">
+                Reset All Filters
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== 7. INTERACTIVE AUTO LOAN & FINANCING CALCULATOR ==================== -->
+    <section id="calculator" class="py-16 lg:py-24 bg-obsidian text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-cobalt-400">Tailored Financing</span>
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight mt-1">Auto Loan & Lease Estimator</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">Customize your down payment, trade-in credit, APR, and term length for an instant transparent breakdown.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Controls Panel -->
+                <div class="lg:col-span-7 bg-slateDark/90 border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6">
+                    <!-- Vehicle Price -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="calc-price-input" class="text-sm font-semibold text-slate-200">Vehicle Price ($)</label>
+                            <input type="number" id="calc-price-input" min="15000" max="200000" step="500" value="95000" oninput="syncCalcFromInput('price')" class="w-32 text-right rounded-lg bg-obsidian border border-white/15 px-3 py-1.5 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-cobalt-500">
+                        </div>
+                        <input type="range" id="calc-price-slider" min="15000" max="200000" step="500" value="95000" oninput="syncCalcFromSlider('price')" class="w-full accent-cobalt-500 cursor-pointer">
+                    </div>
+
+                    <!-- Down Payment & Trade-In Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="calc-down-input" class="text-sm font-semibold text-slate-200">Down Payment ($)</label>
+                                <input type="number" id="calc-down-input" min="0" max="100000" step="500" value="15000" oninput="syncCalcFromInput('down')" class="w-28 text-right rounded-lg bg-obsidian border border-white/15 px-3 py-1.5 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-cobalt-500">
+                            </div>
+                            <input type="range" id="calc-down-slider" min="0" max="100000" step="500" value="15000" oninput="syncCalcFromSlider('down')" class="w-full accent-cobalt-500 cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="calc-trade-input" class="text-sm font-semibold text-slate-200">Trade-In Value ($)</label>
+                                <input type="number" id="calc-trade-input" min="0" max="100000" step="500" value="5000" oninput="syncCalcFromInput('trade')" class="w-28 text-right rounded-lg bg-obsidian border border-white/15 px-3 py-1.5 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-cobalt-500">
+                            </div>
+                            <input type="range" id="calc-trade-slider" min="0" max="100000" step="500" value="5000" oninput="syncCalcFromSlider('trade')" class="w-full accent-cobalt-500 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Interest Rate (APR %) -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="calc-apr-input" class="text-sm font-semibold text-slate-200">Estimated APR (%)</label>
+                            <input type="number" id="calc-apr-input" min="0" max="18" step="0.1" value="5.4" oninput="syncCalcFromInput('apr')" class="w-24 text-right rounded-lg bg-obsidian border border-white/15 px-3 py-1.5 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-cobalt-500">
+                        </div>
+                        <input type="range" id="calc-apr-slider" min="0" max="18" step="0.1" value="5.4" oninput="syncCalcFromSlider('apr')" class="w-full accent-crimson-500 cursor-pointer">
+                    </div>
+
+                    <!-- Loan Term Selector Buttons -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-200 mb-3">Loan Term (Months)</label>
+                        <div class="grid grid-cols-4 gap-3" id="loan-term-buttons">
+                            <button type="button" data-term="36" onclick="setLoanTerm(36)" class="term-btn py-2.5 rounded-xl border border-white/15 bg-white/5 text-sm font-bold hover:bg-white/10 transition-all">36 Mo</button>
+                            <button type="button" data-term="48" onclick="setLoanTerm(48)" class="term-btn py-2.5 rounded-xl border border-white/15 bg-white/5 text-sm font-bold hover:bg-white/10 transition-all">48 Mo</button>
+                            <button type="button" data-term="60" onclick="setLoanTerm(60)" class="term-btn py-2.5 rounded-xl border border-cobalt-500 bg-cobalt-600 text-white text-sm font-bold shadow-lg shadow-cobalt-600/30 transition-all">60 Mo</button>
+                            <button type="button" data-term="72" onclick="setLoanTerm(72)" class="term-btn py-2.5 rounded-xl border border-white/15 bg-white/5 text-sm font-bold hover:bg-white/10 transition-all">72 Mo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Summary Breakdown Panel -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-slateDark to-obsidian border border-white/15 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Estimated Monthly Payment</span>
+                        <div class="flex items-baseline gap-2 mt-2 mb-6">
+                            <span id="calc-monthly-output" class="text-5xl sm:text-6xl font-black text-white tracking-tight">$1,429</span>
+                            <span class="text-slate-400 font-medium">/ month</span>
+                        </div>
+
+                        <!-- Principal vs Interest Visual Bar -->
+                        <div class="mb-6">
+                            <div class="flex justify-between text-xs font-semibold mb-2">
+                                <span class="text-cobalt-400 flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-cobalt-500"></span>
+                                    Principal (<span id="calc-principal-pct">88%</span>)
+                                </span>
+                                <span class="text-crimson-400 flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-crimson-500"></span>
+                                    Total Interest (<span id="calc-interest-pct">12%</span>)
+                                </span>
+                            </div>
+                            <div class="w-full h-3.5 bg-white/10 rounded-full overflow-hidden flex">
+                                <div id="calc-principal-bar" class="bg-cobalt-500 h-full transition-all duration-300" style="width: 88%"></div>
+                                <div id="calc-interest-bar" class="bg-crimson-500 h-full transition-all duration-300" style="width: 12%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Line Item Summary -->
+                        <div class="space-y-3 border-t border-white/10 pt-5 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Net Financed Principal</span>
+                                <span id="calc-net-principal" class="font-bold text-white">$75,000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Total Interest Payable</span>
+                                <span id="calc-total-interest" class="font-bold text-crimson-400">$10,740</span>
+                            </div>
+                            <div class="flex justify-between border-t border-white/10 pt-3 text-base">
+                                <span class="font-semibold text-slate-200">Total Loan Payable</span>
+                                <span id="calc-total-payable" class="font-black text-white">$85,740</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openBookingModal()" class="mt-8 w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-700 hover:from-crimson-500 hover:to-crimson-600 text-white font-bold text-sm shadow-lg shadow-crimson-600/25 transition-all active:scale-95">
+                        Lock In Pre-Approval Rate
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. INSTANT TRADE-IN VALUATION & DEALERSHIP SERVICES ==================== -->
+    <section id="trade-in" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Trade-In Estimator Card -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden mb-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Form Side -->
+                <div class="lg:col-span-7 p-6 sm:p-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Instant Equity Offer</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1 mb-2">Value Your Trade-In</h2>
+                    <p class="text-slate-500 text-sm mb-6">Get a real-time market valuation in seconds and apply your equity directly toward your next Apex Motors vehicle.</p>
+
+                    <form id="trade-in-form" onsubmit="calculateTradeIn(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Year</label>
+                                <select id="trade-year" required class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+                                    <option value="2025">2025</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023" selected>2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+                                    <option value="2019">2019 or Older</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Make</label>
+                                <input type="text" id="trade-make" required placeholder="e.g., BMW, Porsche, Audi" value="BMW" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Model</label>
+                                <input type="text" id="trade-model" required placeholder="e.g., M3, Macan, Q8" value="M3 Competition" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Current Mileage</label>
+                                <input type="number" id="trade-mileage" required min="0" max="250000" value="18500" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Vehicle Condition</label>
+                                <select id="trade-condition" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+                                    <option value="excellent">Excellent (Showroom Ready)</option>
+                                    <option value="good" selected>Good (Normal Wear)</option>
+                                    <option value="fair">Fair (Needs Reconditioning)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-obsidian hover:bg-slate-800 text-white font-bold text-sm transition-all shadow-md">
+                            Calculate Instant Offer
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Valuation Result Side -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 to-obsidian text-white p-6 sm:p-10 flex flex-col justify-center">
+                    <div id="trade-result-box">
+                        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">Live Market Estimate</span>
+                        <p class="text-slate-300 text-sm mb-1" id="trade-vehicle-label">2023 BMW M3 Competition • 18,500 mi</p>
+                        <div class="text-3xl sm:text-4xl font-black text-white tracking-tight my-3" id="trade-offer-range">
+                            $52,400 – $55,800
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            Valid for 7 days or 250 additional miles. Includes complimentary concierge pickup upon vehicle exchange.
+                        </p>
+                        <button type="button" onclick="applyTradeInToCalculator()" class="w-full py-3 px-5 rounded-xl bg-cobalt-600 hover:bg-cobalt-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-cobalt-600/30">
+                            <span>Apply $<span id="trade-apply-val">54,100</span> to Loan Calculator</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dealership Services & Auto Shop Highlights -->
+        <div id="services">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-cobalt-600">Apex Performance Lab</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-1">Dealership & Auto Shop Services</h2>
+                <p class="text-slate-500 text-sm sm:text-base mt-2">Factory-certified technicians, OEM diagnostics, and bespoke performance tuning under one roof.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Service Card 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-crimson-50 text-crimson-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Certified Service Center</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        Scheduled factory maintenance, precision laser wheel alignment, carbon-ceramic brake servicing, and EV battery health diagnostics.
+                    </p>
+                    <button onclick="openBookingModal('', 'Service Appointment')" class="text-sm font-bold text-crimson-600 hover:text-crimson-700 inline-flex items-center gap-1">
+                        Schedule Service <span>→</span>
+                    </button>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-cobalt-50 text-cobalt-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Custom Performance Upgrades</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        Titanium exhaust systems, forged monoblock wheels, XPEL stealth paint protection film, and track-calibrated coilover suspension packages.
+                    </p>
+                    <button onclick="openBookingModal('', 'Performance Consultation')" class="text-sm font-bold text-cobalt-600 hover:text-cobalt-700 inline-flex items-center gap-1">
+                        Consult Tuning Specialist <span>→</span>
+                    </button>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Extended Protection Plans</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        Bumper-to-bumper platinum powertrain coverage up to 100,000 miles, wheel & tire hazard protection, and 24/7 roadside concierge.
+                    </p>
+                    <button onclick="openBookingModal('', 'Warranty Coverage Inquiry')" class="text-sm font-bold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1">
+                        Explore Coverage <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 10. PROFESSIONAL FOOTER ==================== -->
+    <footer class="bg-obsidian text-slate-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Brand & Address -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-crimson-600 to-cobalt-600 flex items-center justify-center text-white font-black">A</div>
+                        <span class="text-lg font-black tracking-wider text-white">APEX <span class="text-crimson-500">MOTORS</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                        4500 Apex Boulevard, Suite 100<br>
+                        Scottsdale, AZ 85251
+                    </p>
+                    <p class="text-sm font-semibold text-white">(800) 555-APEX • concierge@apexmotors.com</p>
+                </div>
+
+                <!-- Hours -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Showroom & Service Hours</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li class="flex justify-between"><span>Mon – Fri:</span> <span class="text-slate-200">9:00 AM – 8:00 PM</span></li>
+                        <li class="flex justify-between"><span>Saturday:</span> <span class="text-slate-200">9:00 AM – 7:00 PM</span></li>
+                        <li class="flex justify-between"><span>Sunday:</span> <span class="text-slate-200">11:00 AM – 5:00 PM</span></li>
+                        <li class="flex justify-between pt-2 border-t border-white/10"><span>Service Bay:</span> <span class="text-emerald-400">Mon–Sat 7:30 AM</span></li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#inventory" class="hover:text-white transition-colors">Browse Full Inventory</a></li>
+                        <li><a href="#calculator" class="hover:text-white transition-colors">Payment & APR Calculator</a></li>
+                        <li><a href="#trade-in" class="hover:text-white transition-colors">Instant Trade-In Offer</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Performance & Service Lab</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Private Allocation Alerts</h4>
+                    <p class="text-xs text-slate-400 mb-3">Receive early access to newly arrived exotics and limited-edition allocations.</p>
+                    <form onsubmit="handleNewsletterSubmit(event)" class="flex gap-2">
+                        <input type="email" id="newsletter-email" required placeholder="Enter your email" class="w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white font-bold text-sm transition-colors shrink-0">
+                            Join
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 Apex Motors Automotive Group. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#inventory" class="hover:text-slate-300">Privacy Policy</a>
+                    <a href="#inventory" class="hover:text-slate-300">Terms of Sale</a>
+                    <a href="#inventory" class="hover:text-slate-300">Financing Disclosures</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 4. VEHICLE DETAILS MODAL ==================== -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
+            <div id="details-modal-content">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 5. SIDE-BY-SIDE COMPARISON MODAL ==================== -->
+    <div id="compare-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center justify-between pb-5 border-b border-slate-200 mb-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cobalt-600">Side-by-Side Specs</span>
+                    <h3 class="text-2xl font-black text-slate-900">Vehicle Comparison</h3>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="clearCompareList()" class="text-xs font-bold text-crimson-600 hover:underline">Clear All</button>
+                    <button onclick="closeCompareModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="compare-modal-body" class="overflow-x-auto">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 6. SAVED FAVORITES SLIDE-OVER DRAWER ==================== -->
+    <div id="saved-drawer-backdrop" onclick="toggleSavedDrawer(false)" class="fixed inset-0 z-50 hidden bg-obsidian/60 backdrop-blur-xs transition-opacity"></div>
+    <aside id="saved-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-crimson-600" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <h3 class="text-lg font-black text-slate-900">Saved Garage (<span id="drawer-saved-count">0</span>)</h3>
+            </div>
+            <button onclick="toggleSavedDrawer(false)" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="saved-drawer-list" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Populated dynamically -->
+        </div>
+    </aside>
+
+    <!-- ==================== 9. TEST DRIVE & INQUIRY BOOKING MODAL ==================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Booking Form View -->
+            <div id="booking-form-view">
+                <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">VIP Concierge</span>
+                <h3 id="booking-modal-title" class="text-2xl font-black text-slate-900 mt-1 mb-2">Schedule a Test Drive</h3>
+                <p class="text-xs text-slate-500 mb-6">Reserve your private showroom appointment or request at-home test drive delivery.</p>
+
+                <form onsubmit="submitBookingForm(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Select Vehicle</label>
+                        <select id="booking-vehicle-select" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-600">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Preferred Date</label>
+                            <input type="date" id="booking-date" required class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Time Slot</label>
+                            <select id="booking-time" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-600">
+                                <option>10:00 AM</option>
+                                <option>11:30 AM</option>
+                                <option>2:00 PM</option>
+                                <option>4:30 PM</option>
+                                <option>6:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Full Name</label>
+                        <input type="text" id="booking-name" required placeholder="Alex Mercer" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-600">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Email Address</label>
+                            <input type="email" id="booking-email" required placeholder="alex@example.com" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Phone Number</label>
+                            <input type="tel" id="booking-phone" required placeholder="(555) 234-5678" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-600">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-700 hover:from-crimson-500 hover:to-crimson-600 text-white font-bold text-sm shadow-lg shadow-crimson-600/25 transition-all mt-2">
+                        Confirm Reservation
+                    </button>
+                </form>
+            </div>
+
+            <!-- Booking Confirmation View -->
+            <div id="booking-confirmation-view" class="hidden text-center py-6">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-black text-slate-900 mb-2">Appointment Confirmed!</h3>
+                <p id="booking-confirmation-summary" class="text-sm text-slate-600 leading-relaxed mb-6">
+                    <!-- Populated dynamically -->
+                </p>
+                <button onclick="closeBookingModal()" class="px-8 py-3 rounded-xl bg-obsidian text-white font-bold text-sm hover:bg-slate-800 transition-colors">
+                    Return to Showroom
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-obsidian text-white border border-white/15 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+            <span class="w-2.5 h-2.5 rounded-full bg-crimson-500"></span>
+            <span id="toast-message">Notification</span>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+    <script>
+        // 1. RICH VEHICLE DATASET (9 DIVERSE LUXURY & PERFORMANCE VEHICLES)
+        const VEHICLES = [
+            {
+                id: 'porsche-911-carrera',
+                year: 2025,
+                make: 'Porsche',
+                model: '911 Carrera',
+                trim: 'GTS Coupe',
+                price: 148500,
+                mileage: 420,
+                fuelType: 'Gasoline',
+                bodyType: 'Coupe',
+                condition: 'New',
+                transmission: '8-Speed PDK',
+                horsepower: 473,
+                zeroToSixty: '3.1 sec',
+                drivetrain: 'RWD',
+                mpgOrRange: '18 / 24 MPG',
+                exteriorColor: 'Carmine Red',
+                interiorColor: 'Black Race-Tex / Leather',
+                image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80',
+                features: ['Sport Chrono Package', 'PASM Sport Suspension', 'Bose Surround Sound', 'Rear-Axle Steering', 'Carbon Fiber Roof']
+            },
+            {
+                id: 'tesla-model-s-plaid',
+                year: 2025,
+                make: 'Tesla',
+                model: 'Model S',
+                trim: 'Plaid Tri-Motor',
+                price: 94990,
+                mileage: 110,
+                fuelType: 'Electric',
+                bodyType: 'Electric',
+                condition: 'New',
+                transmission: 'Single-Speed Direct',
+                horsepower: 1020,
+                zeroToSixty: '1.99 sec',
+                drivetrain: 'AWD',
+                mpgOrRange: '359 mi Range',
+                exteriorColor: 'Ultra Red',
+                interiorColor: 'Cream / Carbon Fiber',
+                image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1000&q=80',
+                features: ['Tri-Motor Torque Vectoring', '21" Arachnid Wheels', 'Full Self-Driving Capability', '22-Speaker Audio', 'Yoke Steering']
+            },
+            {
+                id: 'bmw-x5-m-comp',
+                year: 2024,
+                make: 'BMW',
+                model: 'X5 M',
+                trim: 'Competition',
+                price: 118900,
+                mileage: 6450,
+                fuelType: 'Hybrid',
+                bodyType: 'SUV',
+                condition: 'Certified Pre-Owned',
+                transmission: '8-Speed M Steptronic',
+                horsepower: 617,
+                zeroToSixty: '3.7 sec',
+                drivetrain: 'M xDrive AWD',
+                mpgOrRange: '13 / 18 MPG',
+                exteriorColor: 'Marina Bay Blue Metallic',
+                interiorColor: 'Silverstone Full Merino',
+                image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=80',
+                features: ['M Compound Brakes', 'Bowers & Wilkins Diamond Audio', 'Executive Package', 'Panoramic Sky Lounge LED Roof', 'M Sport Exhaust']
+            },
+            {
+                id: 'mercedes-e-class',
+                year: 2025,
+                make: 'Mercedes-Benz',
+                model: 'E-Class',
+                trim: 'E 450 4MATIC',
+                price: 74500,
+                mileage: 280,
+                fuelType: 'Hybrid',
+                bodyType: 'Sedan',
+                condition: 'New',
+                transmission: '9G-TRONIC Auto',
+                horsepower: 375,
+                zeroToSixty: '4.4 sec',
+                drivetrain: '4MATIC AWD',
+                mpgOrRange: '22 / 31 MPG',
+                exteriorColor: 'Obsidian Black Metallic',
+                interiorColor: 'Tonka Brown Nappa',
+                image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=80',
+                features: ['MBUX Superscreen', 'AIRMATIC Air Suspension', 'Burmester 4D Surround', 'Active Ambient Lighting', 'Driver Assistance Pkg']
+            },
+            {
+                id: 'ford-f150-raptor',
+                year: 2024,
+                make: 'Ford',
+                model: 'F-150 Raptor',
+                trim: 'R Supercharged V8',
+                price: 109800,
+                mileage: 4120,
+                fuelType: 'Gasoline',
+                bodyType: 'Truck',
+                condition: 'Certified Pre-Owned',
+                transmission: '10-Speed SelectShift',
+                horsepower: 720,
+                zeroToSixty: '3.6 sec',
+                drivetrain: '4WD',
+                mpgOrRange: '10 / 15 MPG',
+                exteriorColor: 'Avalanche Gray',
+                interiorColor: 'Recaro Black Alcantara',
+                image: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1000&q=80',
+                features: ['FOX Live Valve Shocks', '37" All-Terrain Tires', 'Carbon Fiber Interior Appliques', 'Pro Power Onboard', '360-Degree Camera']
+            },
+            {
+                id: 'audi-etron-gt',
+                year: 2025,
+                make: 'Audi',
+                model: 'RS e-tron GT',
+                trim: 'Carbon Performance',
+                price: 139200,
+                mileage: 350,
+                fuelType: 'Electric',
+                bodyType: 'Electric',
+                condition: 'New',
+                transmission: '2-Speed Performance',
+                horsepower: 637,
+                zeroToSixty: '3.1 sec',
+                drivetrain: 'quattro AWD',
+                mpgOrRange: '249 mi Range',
+                exteriorColor: 'Daytona Gray Pearl',
+                interiorColor: 'Arras Red Fine Nappa',
+                image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=80',
+                features: ['800V Fast Charging', 'Matrix LED Headlights w/ Laser', 'Carbon Ceramic Brakes', 'Bang & Olufsen 3D Sound', 'Adaptive Air Suspension']
+            },
+            {
+                id: 'toyota-land-cruiser',
+                year: 2024,
+                make: 'Toyota',
+                model: 'Land Cruiser',
+                trim: 'First Edition Hybrid',
+                price: 76900,
+                mileage: 3200,
+                fuelType: 'Hybrid',
+                bodyType: 'SUV',
+                condition: 'Certified Pre-Owned',
+                transmission: '8-Speed ECT-i',
+                horsepower: 326,
+                zeroToSixty: '6.8 sec',
+                drivetrain: 'Full-Time 4WD',
+                mpgOrRange: '22 / 25 MPG',
+                exteriorColor: 'Trail Dust / Grayscape',
+                interiorColor: 'Java Perforated Leather',
+                image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=80',
+                features: ['Stabilizer Disconnect Mechanism', 'Multi-Terrain Monitor', 'Locking Center & Rear Diffs', '14-Speaker JBL Audio', 'Roof Rack & Rock Rails']
+            },
+            {
+                id: 'lexus-lc-500',
+                year: 2025,
+                make: 'Lexus',
+                model: 'LC 500',
+                trim: 'Inspiration V8 Coupe',
+                price: 104500,
+                mileage: 190,
+                fuelType: 'Gasoline',
+                bodyType: 'Coupe',
+                condition: 'New',
+                transmission: '10-Speed Direct-Shift',
+                horsepower: 471,
+                zeroToSixty: '4.4 sec',
+                drivetrain: 'RWD',
+                mpgOrRange: '16 / 24 MPG',
+                exteriorColor: 'Infrared',
+                interiorColor: 'Toasted Caramel Semi-Aniline',
+                image: 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1000&q=80',
+                features: ['Naturally Aspirated 5.0L V8', 'Torsen Limited-Slip Diff', 'Mark Levinson 13-Speaker Audio', 'Active Rear Spoiler', '21" Forged Alloy Wheels']
+            },
+            {
+                id: 'rivian-r1s',
+                year: 2024,
+                make: 'Rivian',
+                model: 'R1S',
+                trim: 'Ascend Tri-Max',
+                price: 92400,
+                mileage: 5800,
+                fuelType: 'Electric',
+                bodyType: 'SUV',
+                condition: 'Certified Pre-Owned',
+                transmission: 'Single-Speed Direct',
+                horsepower: 850,
+                zeroToSixty: '2.9 sec',
+                drivetrain: 'Tri-Motor AWD',
+                mpgOrRange: '370 mi Range',
+                exteriorColor: 'Forest Green',
+                interiorColor: 'Slate Sky & Walnut Wood',
+                image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=80',
+                features: ['Electrochromic Panoramic Roof', 'Hydraulic Roll Control', 'Gear Guard Security System', '7-Passenger Seating', 'Camp Mode Leveling']
+            }
+        ];
+
+        // 2. APPLICATION STATE
+        let state = {
+            selectedBodyType: 'All',
+            savedIds: JSON.parse(localStorage.getItem('apex_saved_cars') || '[]'),
+            compareIds: [],
+            loanTerm: 60
+        };
+
+        // 3. INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            populateBookingDropdown();
+            setDefaultBookingDate();
+            updateBadges();
+            filterAndRenderInventory();
+            calculateLoan();
+        });
+
+        // 4. INVENTORY FILTERING & RENDERING
+        function setBodyTypeFilter(type) {
+            state.selectedBodyType = type;
+            document.querySelectorAll('.body-pill').forEach(btn => {
+                if (btn.dataset.body === type) {
+                    btn.className = 'body-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-obsidian text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'body-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+                }
+            });
+            filterAndRenderInventory();
+        }
+
+        function updatePriceSliderReadout() {
+            const val = Number(document.getElementById('filter-max-price').value);
+            document.getElementById('filter-price-readout').textContent = `$${val.toLocaleString()}`;
+            filterAndRenderInventory();
+        }
+
+        function applyHeroSearch() {
+            const body = document.getElementById('hero-body-type').value;
+            const cond = document.getElementById('hero-condition').value;
+            const maxP = document.getElementById('hero-max-price').value;
+
+            document.getElementById('filter-condition').value = cond;
+            document.getElementById('filter-max-price').value = maxP;
+            document.getElementById('filter-price-readout').textContent = `$${Number(maxP).toLocaleString()}`;
+            setBodyTypeFilter(body);
+
+            document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-keyword').value = '';
+            document.getElementById('filter-condition').value = 'All';
+            document.getElementById('filter-fuel').value = 'All';
+            document.getElementById('filter-max-price').value = 200000;
+            document.getElementById('filter-price-readout').textContent = '$200,000';
+            document.getElementById('sort-select').value = 'featured';
+            setBodyTypeFilter('All');
+            showToast('All inventory filters reset.');
+        }
+
+        function estimateMonthlyQuick(price) {
+            // Standard quick estimate: 15% down, 5.4% APR, 60 months
+            const principal = price * 0.85;
+            const r = 0.054 / 12;
+            const n = 60;
+            return Math.round((principal * r) / (1 - Math.pow(1 + r, -n)));
+        }
+
+        function filterAndRenderInventory() {
+            const keyword = document.getElementById('filter-keyword').value.trim().toLowerCase();
+            const condition = document.getElementById('filter-condition').value;
+            const fuel = document.getElementById('filter-fuel').value;
+            const maxPrice = Number(document.getElementById('filter-max-price').value);
+            const sortBy = document.getElementById('sort-select').value;
+
+            let filtered = VEHICLES.filter(car => {
+                const matchBody = state.selectedBodyType === 'All' || car.bodyType === state.selectedBodyType;
+                const matchCond = condition === 'All' || car.condition === condition;
+                const matchFuel = fuel === 'All' || car.fuelType === fuel;
+                const matchPrice = car.price <= maxPrice;
+                const searchString = `${car.year} ${car.make} ${car.model} ${car.trim} ${car.bodyType}`.toLowerCase();
+                const matchKeyword = !keyword || searchString.includes(keyword);
+                return matchBody && matchCond && matchFuel && matchPrice && matchKeyword;
+            });
+
+            // Sorting
+            if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            else if (sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            else if (sortBy === 'year-desc') filtered.sort((a, b) => b.year - a.year);
+            else if (sortBy === 'mileage-asc') filtered.sort((a, b) => a.mileage - b.mileage);
+
+            const grid = document.getElementById('inventory-grid');
+            const emptyState = document.getElementById('inventory-empty');
+            document.getElementById('inventory-count-text').textContent = `Showing ${filtered.length} of ${VEHICLES.length} vehicles`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(car => {
+                const isSaved = state.savedIds.includes(car.id);
+                const isCompared = state.compareIds.includes(car.id);
+                const estMonthly = estimateMonthlyQuick(car.price);
+
+                return `
+                <article class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <!-- Image Container -->
+                    <div class="relative h-56 bg-gradient-to-br from-slate-800 to-obsidian overflow-hidden">
+                        <img src="${car.image}"
+                             alt="${car.year} ${car.make} ${car.model}"
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <!-- Offline/Error Fallback -->
+                        <div class="hidden w-full h-full flex flex-col items-center justify-center text-slate-400 p-4">
+                            <svg class="w-12 h-12 mb-2 text-crimson-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M8 17a2 2 0 11-4 0 2 2 0 014 0zm8 0a2 2 0 104 0 2 2 0 00-4 0zM3 9l2.4-4.8A2 2 0 017.2 3h9.6a2 2 0 011.8 1.2L21 9M3 9h18M3 9v6h18V9" />
+                            </svg>
+                            <span class="text-xs font-bold uppercase tracking-wider text-white">${car.make} ${car.model}</span>
+                        </div>
+
+                        <!-- Top Badges -->
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wide ${car.condition === 'New' ? 'bg-cobalt-600 text-white' : 'bg-obsidian/85 backdrop-blur-md text-white border border-white/15'}">
+                                ${car.condition}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wide bg-white/90 backdrop-blur-md text-slate-900">
+                                ${car.fuelType}
+                            </span>
+                        </div>
+
+                        <!-- Favorite Heart Toggle -->
+                        <button onclick="toggleSaveCar('${car.id}')" aria-label="Save Vehicle" class="absolute top-3 right-3 w-9 h-9 rounded-xl bg-white/90 hover:bg-white backdrop-blur-md flex items-center justify-center shadow-md transition-transform active:scale-90">
+                            <svg class="w-5 h-5 ${isSaved ? 'text-crimson-600 fill-current' : 'text-slate-600'}" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                        </button>
+
+                        <!-- Compare Checkbox Pill -->
+                        <label class="absolute bottom-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-obsidian/85 backdrop-blur-md text-white text-xs font-semibold cursor-pointer border border-white/15 hover:bg-obsidian">
+                            <input type="checkbox" ${isCompared ? 'checked' : ''} onchange="toggleCompareCar('${car.id}', this)" class="rounded accent-cobalt-500 cursor-pointer">
+                            <span>Compare</span>
+                        </label>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-crimson-600 uppercase tracking-wider">${car.year} • ${car.bodyType}</div>
+                            <h3 class="text-lg font-black text-slate-900 mt-0.5 leading-snug">${car.make} ${car.model}</h3>
+                            <p class="text-xs font-medium text-slate-500 mb-4">${car.trim}</p>
+
+                            <!-- Key Spec Icons Row -->
+                            <div class="grid grid-cols-3 gap-2 py-3 px-3 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 mb-4">
+                                <div class="flex flex-col">
+                                    <span class="text-[10px] uppercase text-slate-400 font-semibold">Mileage</span>
+                                    <span class="font-bold">${car.mileage.toLocaleString()} mi</span>
+                                </div>
+                                <div class="flex flex-col border-x border-slate-200 px-2">
+                                    <span class="text-[10px] uppercase text-slate-400 font-semibold">Power</span>
+                                    <span class="font-bold">${car.horsepower} HP</span>
+                                </div>
+                                <div class="flex flex-col pl-1">
+                                    <span class="text-[10px] uppercase text-slate-400 font-semibold">0–60 mph</span>
+                                    <span class="font-bold">${car.zeroToSixty}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Price & CTA -->
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xl font-black text-slate-900">$${car.price.toLocaleString()}</div>
+                                <div class="text-[11px] font-semibold text-cobalt-600">Est. $${estMonthly.toLocaleString()}/mo</div>
+                            </div>
+                            <button onclick="openDetailsModal('${car.id}')" class="px-4 py-2.5 rounded-xl bg-obsidian hover:bg-cobalt-600 text-white text-xs font-bold transition-colors shadow-sm">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // 5. VEHICLE DETAILS MODAL
+        function openDetailsModal(carId) {
+            const car = VEHICLES.find(v => v.id === carId);
+            if (!car) return;
+
+            const modal = document.getElementById('details-modal');
+            const content = document.getElementById('details-modal-content');
+
+            content.innerHTML = `
+                <div class="relative h-64 sm:h-80 bg-obsidian">
+                    <img src="${car.image}" alt="${car.make} ${car.model}" onerror="this.style.display='none'" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
+                    <button onclick="closeDetailsModal()" class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-white/90 hover:bg-white text-slate-900 flex items-center justify-center shadow-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                    <div class="absolute bottom-5 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2.5 py-0.5 rounded-md bg-crimson-600 text-xs font-bold uppercase">${car.condition}</span>
+                                <span class="text-xs font-semibold text-slate-300">${car.year} • ${car.bodyType}</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-black">${car.year} ${car.make} ${car.model} <span class="font-normal text-slate-300">${car.trim}</span></h2>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <div class="text-3xl font-black text-white">$${car.price.toLocaleString()}</div>
+                            <div class="text-xs text-emerald-400 font-semibold">✓ 150-Point Apex Certified</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Full Specifications Grid -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Technical Specifications</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs text-slate-400 block">Horsepower</span>
+                                <span class="font-bold text-slate-900">${car.horsepower} HP</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs text-slate-400 block">0–60 mph</span>
+                                <span class="font-bold text-slate-900">${car.zeroToSixty}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs text-slate-400 block">Drivetrain</span>
+                                <span class="font-bold text-slate-900">${car.drivetrain}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs text-slate-400 block">Transmission</span>
+                                <span class="font-bold text-slate-900">${car.transmission}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs text-slate-400 block">Mileage</span>
+                                <span class="font-bold text-slate-900">${car.mileage.toLocaleString()} mi</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs text-slate-400 block">Efficiency / Range</span>
+                                <span class="font-bold text-slate-900">${car.mpgOrRange}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs text-slate-400 block">Exterior</span>
+                                <span class="font-bold text-slate-900">${car.exteriorColor}</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-xs text-slate-400 block">Interior</span>
+                                <span class="font-bold text-slate-900">${car.interiorColor}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Features Tags -->
+                    <div>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Notable Equipment & Packages</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${car.features.map(f => `<span class="px-3 py-1.5 rounded-xl bg-cobalt-50 text-cobalt-700 text-xs font-semibold border border-cobalt-100">✓ ${f}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Warranty Badge Banner -->
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <div class="text-xs text-emerald-900">
+                            <strong class="block text-sm">Apex Platinum Guarantee Included</strong>
+                            Includes 7-Day / 500-Mile Money-Back Return Policy, clean CARFAX history report, and complimentary 12-month powertrain protection.
+                        </div>
+                    </div>
+
+                    <!-- Modal Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button onclick="closeDetailsModal(); openBookingModal('${car.id}')" class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-crimson-600 to-crimson-700 hover:from-crimson-500 hover:to-crimson-600 text-white font-bold text-sm shadow-lg shadow-crimson-600/25 transition-all">
+                            Schedule Test Drive
+                        </button>
+                        <button onclick="estimateCarPayment(${car.price})" class="flex-1 py-3.5 px-6 rounded-xl bg-obsidian hover:bg-cobalt-600 text-white font-bold text-sm transition-colors">
+                            Estimate Monthly Payment
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailsModal() {
+            const modal = document.getElementById('details-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function estimateCarPayment(price) {
+            closeDetailsModal();
+            document.getElementById('calc-price-input').value = price;
+            document.getElementById('calc-price-slider').value = price;
+            calculateLoan();
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Loaded $${price.toLocaleString()} into Loan Calculator.`);
+        }
+
+        // 6. SIDE-BY-SIDE COMPARISON LOGIC
+        function toggleCompareCar(carId, checkboxEl) {
+            if (state.compareIds.includes(carId)) {
+                state.compareIds = state.compareIds.filter(id => id !== carId);
+            } else {
+                if (state.compareIds.length >= 3) {
+                    checkboxEl.checked = false;
+                    showToast('You can compare up to 3 vehicles at once.');
+                    return;
+                }
+                state.compareIds.push(carId);
+                showToast('Added to comparison list.');
+            }
+            updateBadges();
+        }
+
+        function clearCompareList() {
+            state.compareIds = [];
+            updateBadges();
+            filterAndRenderInventory();
+            closeCompareModal();
+            showToast('Comparison list cleared.');
+        }
+
+        function openCompareModal() {
+            const modal = document.getElementById('compare-modal');
+            const body = document.getElementById('compare-modal-body');
+
+            if (state.compareIds.length === 0) {
+                body.innerHTML = `
+                    <div class="text-center py-12">
+                        <p class="text-slate-500 text-sm mb-4">Select up to 3 vehicles using the "Compare" checkbox on any inventory card.</p>
+                        <button onclick="closeCompareModal()" class="px-6 py-2.5 rounded-xl bg-obsidian text-white text-sm font-bold">Browse Inventory</button>
+                    </div>
+                `;
+            } else {
+                const selectedCars = state.compareIds.map(id => VEHICLES.find(v => v.id === id)).filter(Boolean);
+                const rows = [
+                    { label: 'Price', render: c => `<span class="text-lg font-black text-slate-900">$${c.price.toLocaleString()}</span>` },
+                    { label: 'Body Type', render: c => c.bodyType },
+                    { label: 'Condition', render: c => c.condition },
+                    { label: 'Mileage', render: c => `${c.mileage.toLocaleString()} mi` },
+                    { label: 'Horsepower', render: c => `<span class="font-bold text-crimson-600">${c.horsepower} HP</span>` },
+                    { label: '0–60 mph', render: c => `<span class="font-bold">${c.zeroToSixty}</span>` },
+                    { label: 'Drivetrain', render: c => c.drivetrain },
+                    { label: 'Fuel / Range', render: c => `${c.fuelType} (${c.mpgOrRange})` },
+                    { label: 'Transmission', render: c => c.transmission }
+                ];
+
+                body.innerHTML = `
+                    <table class="w-full text-left border-collapse min-w-[600px]">
+                        <thead>
+                            <tr>
+                                <th class="p-3 border-b border-slate-200 w-40 text-xs font-bold uppercase text-slate-400">Specification</th>
+                                ${selectedCars.map(c => `
+                                    <th class="p-3 border-b border-slate-200 align-top">
+                                        <div class="h-32 rounded-xl overflow-hidden bg-obsidian mb-3">
+                                            <img src="${c.image}" alt="${c.model}" onerror="this.style.display='none'" class="w-full h-full object-cover">
+                                        </div>
+                                        <div class="text-xs font-bold text-crimson-600">${c.year}</div>
+                                        <div class="text-base font-black text-slate-900">${c.make} ${c.model}</div>
+                                        <div class="text-xs font-medium text-slate-500 mb-3">${c.trim}</div>
+                                        <button onclick="closeCompareModal(); openBookingModal('${c.id}')" class="w-full py-2 rounded-lg bg-cobalt-600 hover:bg-cobalt-700 text-white text-xs font-bold transition-colors">
+                                            Book Test Drive
+                                        </button>
+                                    </th>
+                                `).join('')}
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm">
+                            ${rows.map(row => `
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 font-semibold text-slate-500">${row.label}</td>
+                                    ${selectedCars.map(c => `<td class="p-3 text-slate-800">${row.render(c)}</td>`).join('')}
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCompareModal() {
+            const modal = document.getElementById('compare-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. SAVED FAVORITES DRAWER
+        function toggleSaveCar(carId) {
+            if (state.savedIds.includes(carId)) {
+                state.savedIds = state.savedIds.filter(id => id !== carId);
+                showToast('Removed from Saved Garage.');
+            } else {
+                state.savedIds.push(carId);
+                showToast('Saved to your Garage!');
+            }
+            localStorage.setItem('apex_saved_cars', JSON.stringify(state.savedIds));
+            updateBadges();
+            filterAndRenderInventory();
+            renderSavedDrawer();
+        }
+
+        function toggleSavedDrawer(open) {
+            const drawer = document.getElementById('saved-drawer');
+            const backdrop = document.getElementById('saved-drawer-backdrop');
+            if (open) {
+                renderSavedDrawer();
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function renderSavedDrawer() {
+            const list = document.getElementById('saved-drawer-list');
+            const savedCars = state.savedIds.map(id => VEHICLES.find(v => v.id === id)).filter(Boolean);
+            document.getElementById('drawer-saved-count').textContent = savedCars.length;
+
+            if (savedCars.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-16">
+                        <p class="text-slate-500 text-sm mb-4">Your saved garage is currently empty. Tap the heart icon on any vehicle to save it here.</p>
+                        <button onclick="toggleSavedDrawer(false)" class="px-5 py-2.5 rounded-xl bg-obsidian text-white text-xs font-bold">Explore Vehicles</button>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = savedCars.map(car => `
+                <div class="flex gap-3.5 p-3 rounded-2xl border border-slate-200 bg-slate-50/60 items-center">
+                    <img src="${car.image}" alt="${car.model}" onerror="this.style.display='none'" class="w-20 h-16 rounded-xl object-cover bg-obsidian shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-bold text-slate-900 truncate">${car.year} ${car.make} ${car.model}</h4>
+                        <p class="text-xs font-black text-cobalt-600 mt-0.5">$${car.price.toLocaleString()}</p>
+                        <div class="flex items-center gap-3 mt-2">
+                            <button onclick="toggleSavedDrawer(false); openDetailsModal('${car.id}')" class="text-xs font-bold text-slate-800 hover:text-cobalt-600">View</button>
+                            <button onclick="toggleSaveCar('${car.id}')" class="text-xs font-bold text-crimson-600 hover:underline">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateBadges() {
+            document.getElementById('saved-count-badge').textContent = state.savedIds.length;
+            document.getElementById('compare-count-badge').textContent = state.compareIds.length;
+        }
+
+        // 8. AUTO LOAN & FINANCING CALCULATOR
+        function syncCalcFromSlider(field) {
+            const val = document.getElementById(`calc-${field}-slider`).value;
+            document.getElementById(`calc-${field}-input`).value = val;
+            calculateLoan();
+        }
+
+        function syncCalcFromInput(field) {
+            const val = document.getElementById(`calc-${field}-input`).value;
+            document.getElementById(`calc-${field}-slider`).value = val;
+            calculateLoan();
+        }
+
+        function setLoanTerm(months) {
+            state.loanTerm = months;
+            document.querySelectorAll('.term-btn').forEach(btn => {
+                if (Number(btn.dataset.term) === months) {
+                    btn.className = 'term-btn py-2.5 rounded-xl border border-cobalt-500 bg-cobalt-600 text-white text-sm font-bold shadow-lg shadow-cobalt-600/30 transition-all';
+                } else {
+                    btn.className = 'term-btn py-2.5 rounded-xl border border-white/15 bg-white/5 text-sm font-bold hover:bg-white/10 transition-all';
+                }
+            });
+            calculateLoan();
+        }
+
+        function calculateLoan() {
+            const price = Math.max(0, Number(document.getElementById('calc-price-input').value) || 0);
+            const down = Math.max(0, Number(document.getElementById('calc-down-input').value) || 0);
+            const trade = Math.max(0, Number(document.getElementById('calc-trade-input').value) || 0);
+            const apr = Math.max(0, Number(document.getElementById('calc-apr-input').value) || 0);
+            const months = state.loanTerm;
+
+            const principal = Math.max(0, price - down - trade);
+            let monthly = 0;
+            let totalPayable = principal;
+            let totalInterest = 0;
+
+            if (principal > 0) {
+                if (apr === 0) {
+                    monthly = principal / months;
+                } else {
+                    const monthlyRate = (apr / 100) / 12;
+                    monthly = (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+                }
+                totalPayable = monthly * months;
+                totalInterest = Math.max(0, totalPayable - principal);
+            }
+
+            const principalPct = totalPayable > 0 ? Math.round((principal / totalPayable) * 100) : 100;
+            const interestPct = 100 - principalPct;
+
+            document.getElementById('calc-monthly-output').textContent = `$${Math.round(monthly).toLocaleString()}`;
+            document.getElementById('calc-net-principal').textContent = `$${Math.round(principal).toLocaleString()}`;
+            document.getElementById('calc-total-interest').textContent = `$${Math.round(totalInterest).toLocaleString()}`;
+            document.getElementById('calc-total-payable').textContent = `$${Math.round(totalPayable).toLocaleString()}`;
+
+            document.getElementById('calc-principal-pct').textContent = `${principalPct}%`;
+            document.getElementById('calc-interest-pct').textContent = `${interestPct}%`;
+            document.getElementById('calc-principal-bar').style.width = `${principalPct}%`;
+            document.getElementById('calc-interest-bar').style.width = `${interestPct}%`;
+        }
+
+        // 9. TRADE-IN VALUE ESTIMATOR
+        let currentTradeEstimateMidpoint = 54100;
+
+        function calculateTradeIn(e) {
+            if (e) e.preventDefault();
+            const year = Number(document.getElementById('trade-year').value);
+            const make = document.getElementById('trade-make').value.trim() || 'Vehicle';
+            const model = document.getElementById('trade-model').value.trim() || '';
+            const mileage = Math.max(0, Number(document.getElementById('trade-mileage').value) || 0);
+            const condition = document.getElementById('trade-condition').value;
+
+            // Realistic estimation formula
+            let base = 64000 - ((2025 - year) * 4800) - (mileage * 0.22);
+            const premiumMakes = ['porsche', 'ferrari', 'mercedes', 'bmw', 'audi', 'lexus', 'rivian', 'tesla'];
+            if (premiumMakes.some(m => make.toLowerCase().includes(m))) {
+                base += 8500;
+            }
+
+            const condMultiplier = condition === 'excellent' ? 1.08 : condition === 'good' ? 1.0 : 0.88;
+            const midpoint = Math.max(4500, Math.round((base * condMultiplier) / 100) * 100);
+            const low = Math.round(midpoint * 0.965);
+            const high = Math.round(midpoint * 1.035);
+
+            currentTradeEstimateMidpoint = midpoint;
+            document.getElementById('trade-vehicle-label').textContent = `${year} ${make} ${model} • ${mileage.toLocaleString()} mi`;
+            document.getElementById('trade-offer-range').textContent = `$${low.toLocaleString()} – $${high.toLocaleString()}`;
+            document.getElementById('trade-apply-val').textContent = midpoint.toLocaleString();
+            showToast('Updated instant trade-in valuation.');
+        }
+
+        function applyTradeInToCalculator() {
+            document.getElementById('calc-trade-input').value = currentTradeEstimateMidpoint;
+            document.getElementById('calc-trade-slider').value = Math.min(100000, currentTradeEstimateMidpoint);
+            calculateLoan();
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Applied $${currentTradeEstimateMidpoint.toLocaleString()} trade-in credit!`);
+        }
+
+        // 10. BOOKING & INQUIRY MODAL
+        function populateBookingDropdown() {
+            const select = document.getElementById('booking-vehicle-select');
+            select.innerHTML = `<option value="General Showroom Visit">General Showroom / Service Appointment</option>` +
+                VEHICLES.map(v => `<option value="${v.id}">${v.year} ${v.make} ${v.model} ${v.trim} ($${v.price.toLocaleString()})</option>`).join('');
+        }
+
+        function setDefaultBookingDate() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('booking-date').value = tomorrow.toISOString().split('T')[0];
+        }
+
+        function openBookingModal(carId = '', customTitle = 'Schedule a Test Drive') {
+            document.getElementById('booking-form-view').classList.remove('hidden');
+            document.getElementById('booking-confirmation-view').classList.add('hidden');
+            document.getElementById('booking-modal-title').textContent = customTitle;
+
+            const select = document.getElementById('booking-vehicle-select');
+            if (carId && VEHICLES.some(v => v.id === carId)) {
+                select.value = carId;
+            } else {
+                select.value = 'General Showroom Visit';
+            }
+
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitBookingForm(e) {
+            e.preventDefault();
+            const select = document.getElementById('booking-vehicle-select');
+            const vehicleText = select.options[select.selectedIndex].text;
+            const date = document.getElementById('booking-date').value;
+            const time = document.getElementById('booking-time').value;
+            const name = document.getElementById('booking-name').value;
+
+            document.getElementById('booking-confirmation-summary').innerHTML = `
+                Thank you, <strong>${name}</strong>. Your VIP appointment for <strong>${vehicleText}</strong> is confirmed for <strong>${date}</strong> at <strong>${time}</strong>. A concierge specialist has sent calendar details to your inbox.
+            `;
+
+            document.getElementById('booking-form-view').classList.add('hidden');
+            document.getElementById('booking-confirmation-view').classList.remove('hidden');
+        }
+
+        // 11. UTILITIES (MOBILE MENU, NEWSLETTER, TOAST)
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            document.getElementById('newsletter-email').value = '';
+            showToast('Subscribed to Apex Motors Private Allocations!');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
